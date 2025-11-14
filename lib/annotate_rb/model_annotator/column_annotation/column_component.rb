@@ -55,6 +55,16 @@ module AnnotateRb
           res
         end
 
+        def to_rbs
+          ruby_class = if @column.respond_to?(:array) && @column.array
+            "Array[#{map_col_type_to_ruby_classes(type)}]"
+          else
+            map_col_type_to_ruby_classes(type)
+          end
+
+          sprintf("#  def #{name}: () -> #{ruby_class}")
+        end
+
         def to_markdown
           joined_attributes = attributes.join(", ").rstrip
           name_remainder = max_name_size - name.length - non_ascii_length(name)

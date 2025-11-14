@@ -419,6 +419,40 @@ RSpec.describe AnnotateRb::ModelAnnotator::Annotation::AnnotationBuilder do
       end
     end
 
+    context 'when option "format_rbs" is true' do
+      let :primary_key do
+        :id
+      end
+
+      let :options do
+        AnnotateRb::Options.new({format_rbs: true})
+      end
+
+      let :columns do
+        [
+          mock_column("id", :integer),
+          mock_column("name", :string, limit: 50)
+        ]
+      end
+
+      let :expected_result do
+        <<~EOS
+          # == Schema Information
+          #
+          # Table name: users
+          #
+          # @rbs!
+          #  def id: () -> Integer
+          #  def name: () -> String
+          #
+        EOS
+      end
+
+      it "returns schema info in YARD format" do
+        is_expected.to eq(expected_result)
+      end
+    end
+
     context 'when option "format_markdown" is true' do
       context "when other option is not specified" do
         let :primary_key do

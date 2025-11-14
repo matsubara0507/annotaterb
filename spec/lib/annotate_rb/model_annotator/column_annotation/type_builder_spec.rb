@@ -111,6 +111,18 @@ RSpec.describe AnnotateRb::ModelAnnotator::ColumnAnnotation::TypeBuilder do
       end
     end
 
+    context 'when "format_rbs" is specified in options' do
+      context "with a string column with a limit" do
+        let(:column) { mock_column("name", :string, limit: 50) }
+        let(:options) do
+          AnnotateRb::Options.new({format_rbs: true})
+        end
+        let(:expected_result) { "string" }
+
+        it { is_expected.to eq(expected_result) }
+      end
+    end
+
     context 'when "hide_limit_column_types" is specified in options' do
       context 'when "hide_limit_column_types" is blank string' do
         let(:column) { mock_column("name", :string, limit: 50) }

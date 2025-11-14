@@ -18,6 +18,10 @@ module AnnotateRb
           to_default
         end
 
+        def to_rbs
+          to_default
+        end
+
         def to_default
           raise NoMethodError, "Not implemented by class #{self.class}"
         end

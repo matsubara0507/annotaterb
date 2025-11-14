@@ -22,6 +22,7 @@ RSpec.describe "Generator appends to config file", type: "aruba" do
       :format_markdown: false
       :format_rdoc: false
       :format_yard: false
+      :format_rbs: false
     YML
   end
 

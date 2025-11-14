@@ -560,6 +560,82 @@ RSpec.describe AnnotateRb::ModelAnnotator::ColumnAnnotation::AnnotationBuilder d
       end
     end
 
+    describe "rbs format" do
+      subject { described_class.new(column, model, max_size, options).build.to_rbs }
+
+      let(:options) { AnnotateRb::Options.new({format_rbs: true, with_comment: true, with_column_comments: true}) }
+
+      context "when the column is the primary key" do
+        let(:column) { mock_column("id", :integer) }
+        let(:column_defaults) { {} }
+        let(:model) do
+          instance_double(
+            AnnotateRb::ModelAnnotator::ModelWrapper,
+            primary_key: "id",
+            retrieve_indexes_from_table: [],
+            with_comments?: false,
+            column_defaults: {},
+            built_attributes: {"id" => []}
+          )
+        end
+
+        let(:expected_result) do
+          # Unsure if this is even proper yard.
+          # TODO: Check and fix if this is incorrect.
+          <<~COLUMN.strip
+            #  def id: () -> Integer
+          COLUMN
+        end
+
+        it "returns the column annotation" do
+          is_expected.to eq(expected_result)
+        end
+      end
+
+      context "when the column is not the primary key" do
+        let(:column) { mock_column("id", :integer) }
+        let(:column_defaults) { {} }
+        let(:model) do
+          instance_double(
+            AnnotateRb::ModelAnnotator::ModelWrapper,
+            primary_key: "something_else",
+            retrieve_indexes_from_table: [],
+            with_comments?: false,
+            column_defaults: {},
+            built_attributes: {"id" => []}
+          )
+        end
+        let(:expected_result) do
+          # Unsure if this is even proper rdoc.
+          # TODO: Check and fix if this is incorrect.
+          <<~COLUMN.strip
+            #  def id: () -> Integer
+          COLUMN
+        end
+
+        it "returns the column annotation" do
+          is_expected.to eq(expected_result)
+        end
+      end
+
+      context "when the column has a comment" do
+        let(:column) { mock_column("id", :integer, comment: "[is commented]") }
+
+        it {
+          pending "not yet implemented in Yard"
+          fail
+        }
+
+        context "when position of column comment is set to `rightmost_column`" do
+          let(:position_of_column_comment) { :rightmost_column }
+          it {
+            pending "not yet implemented in Yard"
+            fail
+          }
+        end
+      end
+    end
+
     describe "markdown format" do
       subject { described_class.new(column, model, max_size, options).build.to_markdown }
 

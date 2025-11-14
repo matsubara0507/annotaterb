@@ -29,7 +29,7 @@ module AnnotateRb
             formatted_column_type = "virtual(#{column_type})"
           elsif is_special_type
             # Do nothing. Kept as a code fragment in case we need to do something here.
-          elsif @column.limit && !@options[:format_yard]
+          elsif @column.limit && !(@options[:format_yard] || @options[:format_rbs])
             # Unsure if Column#limit will ever be an array. May be safe to remove.
             if !@column.limit.is_a?(Array) && !hide_limit?
               formatted_column_type = column_type + "(#{@column.limit})"

@@ -42,7 +42,7 @@ module AnnotateRb
           is_decimal_type = column_type == "decimal"
 
           if !is_decimal_type && !is_special_type
-            if @column.limit && !@options[:format_yard]
+            if @column.limit && !(@options[:format_yard] || @options[:format_rbs])
               if @column.limit.is_a?(Array)
                 attrs << "(#{@column.limit.join(", ")})"
               end

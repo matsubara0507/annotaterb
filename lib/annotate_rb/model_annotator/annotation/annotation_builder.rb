@@ -38,6 +38,8 @@ module AnnotateRb
               components.map(&:to_rdoc).compact.join("\n")
             elsif @options[:format_yard]
               components.map(&:to_yard).compact.join("\n")
+            elsif @options[:format_rbs]
+              components.map(&:to_rbs).compact.join("\n")
             elsif @options[:format_markdown]
               components.map(&:to_markdown).compact.join("\n")
             else

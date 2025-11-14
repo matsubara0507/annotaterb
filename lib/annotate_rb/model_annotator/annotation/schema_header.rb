@@ -58,6 +58,10 @@ module AnnotateRb
           body.map(&:to_default).join("\n")
         end
 
+        def to_rbs
+          (body.map(&:to_rbs) + ["# @rbs!"]).join("\n")
+        end
+
         def to_markdown
           body.map(&:to_markdown).join("\n")
         end

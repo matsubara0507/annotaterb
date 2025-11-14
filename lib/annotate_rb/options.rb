@@ -114,6 +114,7 @@ module AnnotateRb
       :format_markdown,
       :format_rdoc,
       :format_yard,
+      :format_rbs,
       :frozen,
       :grouped_polymorphic,
       :ignore_model_sub_dir,
